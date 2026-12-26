@@ -1,0 +1,18 @@
+{
+  "player": { "width": 288, "height": 224, "center": 126, "floor": 218 },
+  "monster": { "width": 320, "height": 224, "center": 180, "floor": 218 },
+  "standing": { "slime": 96, "goblin": 120, "elite": 140, "troll": 174 },
+  "columns": 10,
+  "heroes": {
+    "idle": 8,
+    "walk": 8,
+    "strike": 10,
+    "heavy": 14,
+    "hit": 6,
+    "death": 12,
+    "victory": 10,
+    "ultimate": 20,
+    "block": 4
+  },
+  "enemies": { "idle": 8, "prepare": 6, "strike": 10, "hit": 6, "death": 12 }
+}

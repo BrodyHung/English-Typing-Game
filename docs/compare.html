@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TYPEBOUND · 美術更新</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 30% 0, #19393c, transparent 74%), #080f1c;
+        color: #fff4d7;
+        font-family: system-ui, sans-serif;
+        min-height: 100vh;
+      }
+      main {
+        width: min(94vw, 144vh, 1366px);
+        margin: auto;
+        padding: 2.5vh 0;
+      }
+      header,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+      strong {
+        font:
+          700 clamp(20px, 3.5vh, 42px) Georgia,
+          serif;
+        color: #ffdf93;
+        text-shadow: 0 2px #573529;
+      }
+      strong small {
+        font: 600 0.58em serif;
+        letter-spacing: 0.14em;
+        color: #fff2c7;
+        margin-left: 1rem;
+      }
+      button {
+        color: #ffebba;
+        font: 600 clamp(13px, 1.8vh, 22px) system-ui;
+        background: #122032;
+        border: 1px solid #856537;
+        padding: 0.5em 0.86em;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'],
+      button:hover {
+        background: linear-gradient(#ffdd90, #d89237);
+        color: #281a13;
+        border-color: #ffe7b0;
+        box-shadow: inset 0 0 0 2px #915b31;
+      }
+      figure {
+        position: relative;
+        margin: 2vh auto 1.6vh;
+        --split: 50%;
+        aspect-ratio: 1366/768;
+        box-shadow:
+          0 0 0 2px #ad8b4a,
+          0 12px 36px #02071c99;
+      }
+      img {
+        width: 100%;
+        position: absolute;
+        display: block;
+        inset: 0;
+      }
+      #old {
+        clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      }
+      i {
+        height: 100%;
+        position: absolute;
+        left: var(--split);
+        width: 2px;
+        transform: translateX(-50%);
+        background: #fff0ad;
+        box-shadow: 0 0 4px #211;
+      }
+      i:after {
+        content: '◀ ▶';
+        font: 12px/34px system-ui;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 38px;
+        text-align: center;
+        color: #fff0ad;
+        background: #122032;
+        border: 2px solid #ffda88;
+        border-radius: 50%;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: ew-resize;
+        opacity: 0;
+        margin: 0;
+      }
+      figure:focus-within {
+        outline: 3px solid #fff2bc;
+        outline-offset: 3px;
+      }
+      footer {
+        font-size: clamp(12px, 1.9vh, 21px);
+        color: #bdd2d1;
+      }
+      footer button {
+        font-size: inherit;
+      }
+      @media (max-width: 730px) {
+        nav {
+          gap: 0.35rem;
+        }
+        button {
+          padding: 0.4em;
+        }
+        footer span {
+          order: 3;
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>TYPEBOUND<small>美術更新</small></strong>
+        <nav aria-label="比較場景"></nav>
+      </header>
+      <figure>
+        <img id="new" alt="更新後" /><img id="old" alt="更新前" /><i></i
+        ><input aria-label="拖曳比較更新前後" type="range" value="50" min="0" max="100" />
+      </figure>
+      <footer>
+        <button id="before">← 1.3.2 更新前</button><span>拖曳分隔線，或使用方向鍵比較畫面</span
+        ><button id="after">1.4.0 更新後 →</button>
+      </footer>
+    </main>
+    <script>
+      const slider = document.querySelector('input'),
+        nav = document.querySelector('nav')
+      function reveal(value) {
+        slider.value = value
+        document.querySelector('figure').style.setProperty('--split', value + '%')
+      }
+      slider.oninput = () => reveal(slider.value)
+      document.querySelector('#before').onclick = () => reveal(100)
+      document.querySelector('#after').onclick = () => reveal(0)
+      for (const [key, label] of Object.entries({
+        forest: '史萊姆',
+        goblin: '哥布林',
+        elite: '斷橋哨兵',
+        contact: '聖劍斬擊',
+        throne: '森之王座',
+        ultimate: '終極技能',
+      })) {
+        const button = document.createElement('button')
+        button.textContent = label
+        button.onclick = () => {
+          for (const item of nav.children) item.setAttribute('aria-pressed', String(item === button))
+          document.querySelector('#old').src = 'shots/v132-' + key + '.png'
+          document.querySelector('#new').src = 'shots/after-' + key + '.png'
+          reveal(9)
+        }
+        nav.append(button)
+      }
+      nav.firstElementChild.click()
+    </script>
+  </body>
+</html>
